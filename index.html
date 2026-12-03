@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF5EE">
+  <meta name="description" content="Những thước phim 3D về cách chăm sóc vợ bầu và những món đồ được chọn lọc cho mẹ.">
+  <title>AI Sủng Vợ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #FAF5EE;
+      --ivory: #FFFDF9;
+      --border: #EFE4D8;
+      --espresso: #3B2B23;
+      --cocoa: #4A372E;
+      --taupe: #78655B;
+      --almond: #F2E7DC;
+      --terracotta: #C97A63;
+      --card-shadow: 0 4px 16px rgba(74, 55, 46, .06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      background: linear-gradient(180deg, #FAF5EE 0%, #F5EBE1 56%, #FAF5EE 100%);
+      color: var(--taupe);
+      font: 400 1rem/1.5 "Be Vietnam Pro", "Nunito", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 20px 30px;
+      padding-top: calc(28px + env(safe-area-inset-top));
+      padding-bottom: calc(30px + env(safe-area-inset-bottom));
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      color: var(--espresso);
+      font-weight: 600;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: transform 150ms ease;
+    }
+
+    a:active {
+      transform: scale(.98);
+    }
+
+    a:focus {
+      outline: 2px solid #88513E;
+      outline-offset: 3px;
+    }
+
+    a:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .profile {
+      position: relative;
+      text-align: center;
+    }
+
+    .profile::before {
+      position: absolute;
+      top: -28px;
+      left: 0;
+      width: 100%;
+      height: 205px;
+      background: radial-gradient(ellipse at 50% 40%, #F4D5C6 0%, rgba(244, 213, 198, 0) 70%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .profile > * {
+      position: relative;
+    }
+
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 14px;
+      border: 4px solid var(--ivory);
+      border-radius: 24px;
+      box-shadow: 0 10px 24px rgba(149, 83, 59, .17);
+    }
+
+    h1 {
+      font-size: 1.4375rem;
+    }
+
+    .handle {
+      font-size: .875rem;
+    }
+
+    .tagline {
+      max-width: 300px;
+      margin: 8px auto 0;
+      font-size: .9375rem;
+    }
+
+    .audience {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border: 1px solid rgba(184, 134, 75, .32);
+      border-radius: 999px;
+      background: #F9F0E1;
+      color: #79532C;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    .showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      margin-top: 24px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      background: linear-gradient(110deg, #D48A73, #BD6D57);
+      box-shadow: 0 10px 24px -6px rgba(189, 109, 87, .28);
+      color: var(--ivory);
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 1px 2px #773B2B, 0 0 6px rgba(98, 44, 29, .65);
+    }
+
+    section, footer {
+      margin-top: 28px;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: 1.125rem;
+    }
+
+    .products, .videos {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .product, .video {
+      border: 1px solid var(--border);
+      background: var(--ivory);
+      box-shadow: var(--card-shadow);
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: clamp(68px, 25%, 104px) minmax(0, 1fr);
+      gap: 0 12px;
+      padding: 11px;
+      border-radius: 22px;
+    }
+
+    .product-art {
+      display: grid;
+      grid-row: span 2;
+      place-items: center;
+      overflow: hidden;
+      min-height: 108px;
+      border-radius: 14px;
+      background: radial-gradient(ellipse at 28% 18%, var(--light), var(--shade));
+      box-shadow: inset 0 0 0 1px rgba(117, 78, 55, .07);
+    }
+
+    .product-photo {
+      display: block;
+      grid-row: span 2;
+      width: 100%;
+      height: 100%;
+      min-height: 108px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: inset 0 0 0 1px rgba(117, 78, 55, .07);
+    }
+
+    .product-art svg {
+      width: 78%;
+      max-width: 72px;
+      height: auto;
+    }
+
+    .pillow { --light: #FFF4E8; --shade: #EDC3B3; }
+    .milk { --light: #FFFAEB; --shade: #EAD6B4; }
+    .belt { --light: #FFF3E9; --shade: #E8C8BF; }
+    .bag { --light: #FCF5EB; --shade: #E3CDB9; }
+    .book { --light: #FFF6EA; --shade: #E9CDB2; }
+    .helmet { --light: #FFFAEB; --shade: #EBD3A0; }
+
+    .product h3 {
+      font-size: .9375rem;
+    }
+
+    .product p {
+      margin-top: 2px;
+      font-size: .8125rem;
+    }
+
+    .product .price {
+      margin-top: 5px;
+      color: #87523F;
+      font-weight: 600;
+    }
+
+    .shop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      background: var(--almond);
+      color: var(--cocoa);
+      font-size: .8125rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .video {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) 16px;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 8px 12px;
+      border-radius: 18px;
+      color: var(--cocoa);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+
+    .play {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F6E7DD;
+      color: #8F5442;
+    }
+
+    .chevron {
+      color: #8C7162;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .socials a {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: 1px solid #EDDFD1;
+      border-radius: 50%;
+      background: var(--almond);
+      color: var(--cocoa);
+    }
+
+    footer {
+      border-top: 1px solid #EADBCD;
+      padding-top: 16px;
+      text-align: center;
+      font-size: .8125rem;
+    }
+
+    .closing {
+      margin-top: 8px;
+      color: var(--cocoa);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main {
+        animation: enter 420ms ease-out both;
+      }
+
+      @keyframes enter {
+        from { opacity: 0; transform: translateY(7px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a {
+        transition: none;
+      }
+
+      a:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Gắn đường dẫn tiếp thị liên kết chính thức của TikTok Shop vào href của các mục có data-thay-link. -->
+  <main>
+    <header class="profile">
+      <img class="banner" src="anh-kenh.jpg" alt="AI Sủng Vợ — Khi công nghệ biết yêu">
+      <h1>AI Sủng Vợ</h1>
+      <p class="handle">@ai.sng.v</p>
+      <p class="tagline">Công nghệ học cách chăm sóc vợ bầu qua những thước phim 3D</p>
+      <p class="audience">1.400+ mẹ bầu đang theo dõi</p>
+    </header>
+
+    <a class="showcase" href="https://vt.tiktok.com/ZS956TvWtbmYD-41nL2/">🛍 Xem gian hàng trưng bày</a>
+
+    <section aria-labelledby="san-pham">
+      <h2 id="san-pham">Sản phẩm được chọn lọc cho mẹ bầu</h2>
+      <ul class="products" role="list">
+        <li class="product">
+          <img class="product-photo" src="img/goi-bau.webp" alt="Gối bầu cánh tiên">
+          <div>
+            <h3>Gối bầu cánh tiên</h3>
+            <p>Nâng đỡ bụng, hỗ trợ giảm đau lưng — có miếng dán điều chỉnh, kèm gối phụ</p>
+          </div>
+          <a class="shop" href="https://vt.tiktok.com/ZS956KRcB3THe-LocQl/" aria-label="Xem trên TikTok Shop – Gối bầu cánh tiên">Xem trên TikTok Shop</a>
+        </li>
+        <li class="product">
+          <img class="product-photo" src="img/dai-peewees.webp" alt="Đai nâng đỡ bụng bầu PEEWEES">
+          <div>
+            <h3>Đai nâng đỡ bụng bầu PEEWEES</h3>
+            <p>Vải co giãn siêu mềm, đỡ đau lưng, hạn chế rạn bụng</p>
+          </div>
+          <a class="shop" href="https://vt.tiktok.com/ZS956KJ7nWh3m-ntD0w/" aria-label="Xem trên TikTok Shop – Đai nâng đỡ bụng bầu PEEWEES">Xem trên TikTok Shop</a>
+        </li>
+        <li class="product">
+          <img class="product-photo" src="img/sach-thai-giao.webp" alt="Sách thai giáo Hàn Quốc">
+          <div>
+            <h3>Sách thai giáo bán chạy tại Hàn Quốc</h3>
+            <p>Mang thai, sinh nở và nuôi con khỏe mạnh — cẩm nang được mẹ bầu Hàn tìm đọc (Bizbooks)</p>
+          </div>
+          <a class="shop" href="https://vt.tiktok.com/ZS956wKS4wr69-KBQAR/" aria-label="Xem trên TikTok Shop – Sách thai giáo bán chạy tại Hàn Quốc">Xem trên TikTok Shop</a>
+        </li>
+        <li class="product">
+          <img class="product-photo" src="img/goi-bu.webp" alt="Gối cho bé bú MiracleBaby">
+          <div>
+            <h3>Gối cho bé bú MiracleBaby</h3>
+            <p>Chống trào ngược, hỗ trợ đỡ bé khi bú — mẹ đỡ đau lưng, vai, cổ</p>
+          </div>
+          <a class="shop" href="https://vt.tiktok.com/ZS956KdFSryRb-yIft6/" aria-label="Xem trên TikTok Shop – Gối cho bé bú MiracleBaby">Xem trên TikTok Shop</a>
+        </li>
+        <li class="product">
+          <img class="product-photo" src="img/mu-bao-ve.webp" alt="Mũ bảo vệ đầu cho bé tập đi">
+          <div>
+            <h3>Mũ bảo vệ đầu cho bé tập đi</h3>
+            <p>Đệm êm chống va đập cho bé tập bò, tập ngồi, tập đứng</p>
+          </div>
+          <a class="shop" href="https://vt.tiktok.com/ZS956K8vMhXvc-IKKdc/" aria-label="Xem trên TikTok Shop – Mũ bảo vệ đầu cho bé tập đi">Xem trên TikTok Shop</a>
+        </li>
+        <li class="product">
+          <img class="product-photo" src="img/ta-huggies.webp" alt="Tã quần Huggies Skin Perfect">
+          <div>
+            <h3>Tã quần Huggies Skin Perfect</h3>
+            <p>Hai vùng thấm giảm kích ứng da — đủ size M đến XXL cho bé</p>
+          </div>
+          <a class="shop" href="https://vt.tiktok.com/ZS956KMjhUyaA-ZQtt0/" aria-label="Xem trên TikTok Shop – Tã quần Huggies Skin Perfect">Xem trên TikTok Shop</a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="video-noi-bat">
+      <h2 id="video-noi-bat">Video nổi bật</h2>
+      <ul class="videos" role="list">
+        <li>
+          <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7711375540069960966">
+            <span class="play" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l6.1 4.2a.8.8 0 0 1 0 1.4l-6.1 4.2a.8.8 0 0 1-1.2-.7Z"/></svg>
+            </span>
+            <span>Sau hai cánh cửa phòng sinh là cùng một người mẹ trong hai tình huống · 271 nghìn lượt xem</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7710168625398697236">
+            <span class="play" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l6.1 4.2a.8.8 0 0 1 0 1.4l-6.1 4.2a.8.8 0 0 1-1.2-.7Z"/></svg>
+            </span>
+            <span>Video này sẽ vén màn sự thật về quá trình sinh thường đầy đau đớn · 259 nghìn lượt xem</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7712485863317343509">
+            <span class="play" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" focusable="false"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l6.1 4.2a.8.8 0 0 1 0 1.4l-6.1 4.2a.8.8 0 0 1-1.2-.7Z"/></svg>
+            </span>
+            <span>Sinh thường hay sinh mổ đau hơn? · 175 nghìn lượt xem</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <nav class="socials" aria-label="Mạng xã hội">
+      <a href="https://www.tiktok.com/@ai.sng.v" aria-label="TikTok của AI Sủng Vợ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M14 2h3.2c.3 2.2 1.7 3.7 4 4v3.3a7.5 7.5 0 0 1-4-1.4v7.5a6.2 6.2 0 1 1-6.2-6.2c.4 0 .7 0 1 .1v3.4a2.9 2.9 0 1 0 2 2.7V2Z"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="Facebook của AI Sủng Vợ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4c-.3 0-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.8v2.5H7V13h3.2v9H14Z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <footer>
+      <p>Link sản phẩm là link giới thiệu chính thức trên TikTok Shop — mua qua link để ủng hộ kênh, giá không đổi.</p>
+      <p class="closing">Cảm ơn mẹ đã ghé chơi 🤍</p>
+    </footer>
+  </main>
+</body>
+</html>
