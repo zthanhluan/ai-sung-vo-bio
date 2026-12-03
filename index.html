@@ -386,7 +386,7 @@
       <h1>AI Sủng Vợ</h1>
       <p class="handle">@ai.sng.v</p>
       <p class="tagline">Công nghệ học cách chăm sóc vợ bầu qua những thước phim 3D</p>
-      <p class="audience">1.589 mẹ bầu đang theo dõi</p>
+      <p class="audience"><span id="follower-count">1.589</span> mẹ bầu đang theo dõi</p>
     </header>
 
     <a class="showcase" href="https://vt.tiktok.com/ZS956TvWtbmYD-41nL2/">🛍 Xem gian hàng trưng bày</a>
@@ -447,7 +447,7 @@
 
     <section aria-labelledby="video-noi-bat">
       <h2 id="video-noi-bat">Video xem nhiều nhất trên kênh</h2>
-      <ul class="videos" role="list">
+      <ul class="videos" role="list" id="video-list">
         <li>
           <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7711375540069960966">
             <img class="video-thumb" src="img/video-1.jpg" alt="" loading="lazy">
@@ -569,5 +569,60 @@
       <p class="closing">Cảm ơn mẹ đã ghé chơi 🤍</p>
     </footer>
   </main>
+  <script>
+    (function () {
+      var API = 'https://www.tikwm.com/api';
+      function fmtViews(v) { return v >= 10000 ? Math.floor(v / 1000) + ' nghìn' : String(v); }
+      function cleanTitle(raw) {
+        var text = (raw || '').replace(/#\S+/g, '').replace(/\s+/g, ' ').trim();
+        if (text.length > 95) text = text.slice(0, 95).replace(/\s+\S*$/, '').trim();
+        return text || 'Video AI Sủng Vợ';
+      }
+      fetch(API + '/user/info?unique_id=ai.sng.v')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var fc = d && d.data && d.data.stats && d.data.stats.followerCount;
+          var el = document.getElementById('follower-count');
+          if (fc && el) el.textContent = Number(fc).toLocaleString('vi-VN');
+        })
+        .catch(function () {});
+      fetch(API + '/user/posts?unique_id=ai.sng.v&count=35')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var vids = d && d.data && d.data.videos;
+          var ul = document.getElementById('video-list');
+          if (!vids || !vids.length || !ul) return;
+          vids.sort(function (a, b) { return (b.play_count || 0) - (a.play_count || 0); });
+          ul.textContent = '';
+          vids.forEach(function (v) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.className = 'video';
+            a.href = 'https://www.tiktok.com/@ai.sng.v/video/' + v.video_id;
+            var img = document.createElement('img');
+            img.className = 'video-thumb';
+            img.src = v.cover || v.origin_cover || '';
+            img.alt = '';
+            img.loading = 'lazy';
+            var meta = document.createElement('span');
+            meta.className = 'video-meta';
+            var title = document.createElement('span');
+            title.className = 'video-title';
+            title.textContent = cleanTitle(v.title);
+            var views = document.createElement('span');
+            views.className = 'video-views';
+            views.textContent = fmtViews(v.play_count || 0) + ' lượt xem';
+            meta.appendChild(title);
+            meta.appendChild(views);
+            a.appendChild(img);
+            a.appendChild(meta);
+            a.insertAdjacentHTML('beforeend', '<svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
