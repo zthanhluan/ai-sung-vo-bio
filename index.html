@@ -142,6 +142,12 @@
       min-width: 0;
     }
 
+    .video-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .video-views {
       color: var(--muted, #78655B);
       font-size: .75rem;
@@ -295,7 +301,7 @@
 
     .video {
       display: grid;
-      grid-template-columns: 32px minmax(0, 1fr) 16px;
+      grid-template-columns: 54px minmax(0, 1fr) 16px;
       align-items: center;
       gap: 10px;
       min-height: 56px;
