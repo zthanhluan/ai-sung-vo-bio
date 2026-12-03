@@ -514,28 +514,28 @@
         <li>
           <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7714588123518225670">
             <img class="video-thumb" src="img/video-10.jpg" alt="" loading="lazy">
-            <span class="video-meta"><span class="video-title">Cắt dây rốn thì sợi dây hữu hình đứt, nhưng tế bào con qua nhau thai vào cơ thể mẹ (và ngược</span><span class="video-views">302 lượt xem</span></span>
+            <span class="video-meta"><span class="video-title">Cắt dây rốn thì sợi dây hữu hình đứt, nhưng tế bào con qua nhau thai vào cơ thể mẹ (và ngược</span><span class="video-views">306 lượt xem</span></span>
             <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </li>
         <li>
           <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7714629638064033044">
             <img class="video-thumb" src="img/video-11.jpg" alt="" loading="lazy">
-            <span class="video-meta"><span class="video-title">Video giải thích những thay đổi của cơ thể khi mang thai và sinh nở, từ tử cung lớn lên, bàng</span><span class="video-views">207 lượt xem</span></span>
+            <span class="video-meta"><span class="video-title">Video giải thích những thay đổi của cơ thể khi mang thai và sinh nở, từ tử cung lớn lên, bàng</span><span class="video-views">208 lượt xem</span></span>
             <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </li>
         <li>
           <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7715048519047859477">
             <img class="video-thumb" src="img/video-12.jpg" alt="" loading="lazy">
-            <span class="video-meta"><span class="video-title">Sau câu “mẹ tròn con vuông” là cả một quá trình chuyển dạ có thể kéo dài hơn chục tiếng khi</span><span class="video-views">166 lượt xem</span></span>
+            <span class="video-meta"><span class="video-title">Sau câu “mẹ tròn con vuông” là cả một quá trình chuyển dạ có thể kéo dài hơn chục tiếng khi</span><span class="video-views">174 lượt xem</span></span>
             <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </li>
         <li>
           <a class="video" href="https://www.tiktok.com/@ai.sng.v/video/7715075247665351957">
             <img class="video-thumb" src="img/video-13.jpg" alt="" loading="lazy">
-            <span class="video-meta"><span class="video-title">Trong khoảng 42 ngày hậu sản, cơ thể người mẹ cần thời gian hồi phục sau sinh. Video nhìn lại</span><span class="video-views">90 lượt xem</span></span>
+            <span class="video-meta"><span class="video-title">Trong khoảng 42 ngày hậu sản, cơ thể người mẹ cần thời gian hồi phục sau sinh. Video nhìn lại</span><span class="video-views">149 lượt xem</span></span>
             <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </li>
@@ -569,60 +569,5 @@
       <p class="closing">Cảm ơn mẹ đã ghé chơi 🤍</p>
     </footer>
   </main>
-  <script>
-    (function () {
-      var API = 'https://www.tikwm.com/api';
-      function fmtViews(v) { return v >= 10000 ? Math.floor(v / 1000) + ' nghìn' : String(v); }
-      function cleanTitle(raw) {
-        var text = (raw || '').replace(/#\S+/g, '').replace(/\s+/g, ' ').trim();
-        if (text.length > 95) text = text.slice(0, 95).replace(/\s+\S*$/, '').trim();
-        return text || 'Video AI Sủng Vợ';
-      }
-      fetch(API + '/user/info?unique_id=ai.sng.v')
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var fc = d && d.data && d.data.stats && d.data.stats.followerCount;
-          var el = document.getElementById('follower-count');
-          if (fc && el) el.textContent = Number(fc).toLocaleString('vi-VN');
-        })
-        .catch(function () {});
-      fetch(API + '/user/posts?unique_id=ai.sng.v&count=35')
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var vids = d && d.data && d.data.videos;
-          var ul = document.getElementById('video-list');
-          if (!vids || !vids.length || !ul) return;
-          vids.sort(function (a, b) { return (b.play_count || 0) - (a.play_count || 0); });
-          ul.textContent = '';
-          vids.forEach(function (v) {
-            var li = document.createElement('li');
-            var a = document.createElement('a');
-            a.className = 'video';
-            a.href = 'https://www.tiktok.com/@ai.sng.v/video/' + v.video_id;
-            var img = document.createElement('img');
-            img.className = 'video-thumb';
-            img.src = v.cover || v.origin_cover || '';
-            img.alt = '';
-            img.loading = 'lazy';
-            var meta = document.createElement('span');
-            meta.className = 'video-meta';
-            var title = document.createElement('span');
-            title.className = 'video-title';
-            title.textContent = cleanTitle(v.title);
-            var views = document.createElement('span');
-            views.className = 'video-views';
-            views.textContent = fmtViews(v.play_count || 0) + ' lượt xem';
-            meta.appendChild(title);
-            meta.appendChild(views);
-            a.appendChild(img);
-            a.appendChild(meta);
-            a.insertAdjacentHTML('beforeend', '<svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m6 4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-            li.appendChild(a);
-            ul.appendChild(li);
-          });
-        })
-        .catch(function () {});
-    })();
-  </script>
 </body>
 </html>
